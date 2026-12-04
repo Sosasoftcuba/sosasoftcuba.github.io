@@ -37,23 +37,22 @@
 
     <meta name="theme-color" content="#FFD400">
 
-    <!-- FAVICON (imagen/logo_sosasoftcuba.png — sustituye por tu logo real manteniendo el nombre) -->
+    <!-- FAVICON -->
     <link rel="icon" type="image/png" sizes="128x128" href="imagen/logo_sosasoftcuba.png">
     <link rel="apple-touch-icon" href="imagen/logo_sosasoftcuba.png">
 
-    <!-- PWA: manifiesto de la aplicación (instalable en Chrome/Edge/Android; iOS vía Safari) -->
+    <!-- PWA: manifiesto de la aplicación -->
     <link rel="manifest" href="manifest.webmanifest">
 
-    <!-- DOCUMENTO PARA ASISTENTES DE IA / AGENTES LLM (estándar llms.txt) -->
+    <!-- DOCUMENTO PARA ASISTENTES DE IA / AGENTES LLM -->
     <link rel="llms" type="text/markdown" href="https://sosasoftcuba.github.io/llms.txt">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Font Awesome (iconos de los botones del carrusel) -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 
     <style>
         /* =========================================
@@ -69,8 +68,8 @@
             --blanco: #f5f5f7;
             --gris-texto: #9a9aa3;
             --borde: #26262e;
-            /* Velocidad del carrusel continuo (píxeles por segundo) */
-            --marquee-speed: 33;
+            /* ACELERACIÓN AQUÍ: de 33 a 50 px/seg */
+            --marquee-speed: 50;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -102,11 +101,8 @@
 
         ::selection { background: var(--amarillo); color: var(--negro-fondo); }
 
-
         /* =========================================
-           BARRA NFS SUPERIOR (acento gamer sutil)
-           - Patrón SVG inline (Chrome, Safari y Firefox 115)
-           - Animación por background-position: ciclo exacto, sin saltos
+           BARRA NFS SUPERIOR
         ========================================= */
         .nfs-bar {
             position: fixed;
@@ -134,7 +130,6 @@
             from { background-position: 0 0; }
             to   { background-position: -44px 0; }
         }
-
 
         /* =========================================
            HERO / ENCABEZADO
@@ -203,7 +198,6 @@
 
         .hero p strong { color: var(--blanco); font-weight: 500; }
 
-
         /* =========================================
            SECCIÓN GALERÍA
         ========================================= */
@@ -236,12 +230,8 @@
             font-weight: 300;
         }
 
-
         /* =========================================
-           CARRUSEL TIPO CABALLITOS (transform-based)
-           - No usa scrollLeft ni scrollTo({behavior:'smooth'})
-           - translate3d() animado por requestAnimationFrame
-           - Tira con tarjetas duplicadas => bucle infinito sin saltos
+           CARRUSEL
         ========================================= */
         .carousel-container {
             position: relative;
@@ -266,11 +256,8 @@
             justify-content: center;
             cursor: pointer;
             z-index: 10;
-            box-shadow:
-                0 4px 14px rgba(0, 0, 0, 0.6),
-                0 0 18px rgba(255, 212, 0, 0.18);
-            transition: transform 0.25s ease, background 0.25s ease,
-                        color 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), 0 0 18px rgba(255, 212, 0, 0.18);
+            transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
         }
 
         .carousel-btn:hover,
@@ -278,9 +265,7 @@
             background: var(--amarillo);
             color: var(--negro-fondo);
             transform: translateY(-50%) scale(1.1);
-            box-shadow:
-                0 6px 20px rgba(0, 0, 0, 0.7),
-                0 0 28px rgba(255, 212, 0, 0.55);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7), 0 0 28px rgba(255, 212, 0, 0.55);
             outline: none;
         }
 
@@ -288,14 +273,11 @@
         .carousel-btn.prev { left: 8px; }
         .carousel-btn.next { right: 8px; }
 
-
         .viewport {
             position: relative;
             overflow: hidden;
             padding: 24px 0 28px;
             cursor: grab;
-            /* Permitimos scroll vertical de la página en móvil, pero el
-               desplazamiento horizontal lo gestionamos nosotros. */
             touch-action: pan-y;
             user-select: none;
             -webkit-user-select: none;
@@ -308,10 +290,7 @@
             gap: 28px;
             padding: 0 4px;
             will-change: transform;
-            /* Sin transición CSS: animamos por rAF para tener control total
-               (evita el conflicto con el marquee que rompía scrollLeft). */
         }
-
 
         /* =========================================
            TARJETA DE PROYECTO
@@ -328,9 +307,7 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            transition: transform 0.4s cubic-bezier(0.22, 0.75, 0.25, 1),
-                        box-shadow 0.4s ease,
-                        border-color 0.4s ease;
+            transition: transform 0.4s cubic-bezier(0.22, 0.75, 0.25, 1), box-shadow 0.4s ease, border-color 0.4s ease;
             will-change: transform;
         }
 
@@ -340,20 +317,13 @@
 
         @media (hover: hover) and (pointer: fine) {
             .card:hover {
-                box-shadow:
-                    0 0 0 1px var(--amarillo),
-                    0 22px 50px rgba(0, 0, 0, 0.8),
-                    0 0 45px rgba(255, 212, 0, 0.28),
-                    0 0 90px rgba(255, 212, 0, 0.14);
+                box-shadow: 0 0 0 1px var(--amarillo), 0 22px 50px rgba(0, 0, 0, 0.8), 0 0 45px rgba(255, 212, 0, 0.28), 0 0 90px rgba(255, 212, 0, 0.14);
                 z-index: 5;
             }
         }
 
         .card.glow-touch {
-            box-shadow:
-                0 0 0 1px var(--amarillo),
-                0 0 38px rgba(255, 212, 0, 0.38),
-                0 0 80px rgba(255, 212, 0, 0.18);
+            box-shadow: 0 0 0 1px var(--amarillo), 0 0 38px rgba(255, 212, 0, 0.38), 0 0 80px rgba(255, 212, 0, 0.18);
             z-index: 5;
         }
 
@@ -388,9 +358,7 @@
             height: 230px;
             flex-shrink: 0;
             overflow: hidden;
-            background:
-                radial-gradient(circle at 50% 35%, rgba(255,212,0,0.06), transparent 60%),
-                linear-gradient(180deg, #0c0c10 0%, #15151b 100%);
+            background: radial-gradient(circle at 50% 35%, rgba(255,212,0,0.06), transparent 60%), linear-gradient(180deg, #0c0c10 0%, #15151b 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -413,7 +381,6 @@
             display: block;
             transition: filter 0.5s ease;
             filter: saturate(0.92);
-            /* Evita el arrastre nativo de la imagen (ratón) */
             pointer-events: none;
         }
 
@@ -471,6 +438,9 @@
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
+            /* SOLUCIÓN: Forzar eventos y capa superior */
+            pointer-events: auto !important;
+            z-index: 10;
         }
 
         .btn-visitar::before {
@@ -491,7 +461,6 @@
         }
 
         .btn-visitar:hover::before { left: 100%; }
-
 
         /* =========================================
            INDICADORES (puntos)
@@ -524,7 +493,6 @@
 
         .carousel-dots button:hover { background: var(--amarillo-soft); }
 
-
         /* =========================================
            LLAMADO A PATROCINADORES
         ========================================= */
@@ -556,13 +524,7 @@
             bottom: -40px;
             width: 160px;
             height: 160px;
-            background: repeating-linear-gradient(
-                115deg,
-                rgba(255,212,0,0.08) 0,
-                rgba(255,212,0,0.08) 8px,
-                transparent 8px,
-                transparent 18px
-            );
+            background: repeating-linear-gradient(115deg, rgba(255,212,0,0.08) 0, rgba(255,212,0,0.08) 8px, transparent 8px, transparent 18px);
             pointer-events: none;
         }
 
@@ -604,7 +566,6 @@
             transform: translateY(-2px);
             box-shadow: 0 8px 24px rgba(255, 212, 0, 0.35);
         }
-
 
         /* =========================================
            FOOTER
@@ -651,9 +612,7 @@
             background: rgba(255, 255, 255, 0.07);
             border: 1px solid rgba(255, 255, 255, 0.25);
             text-decoration: none;
-            transition: transform 0.3s cubic-bezier(0.22, 0.75, 0.25, 1),
-                        box-shadow 0.3s ease, background 0.3s ease,
-                        border-color 0.3s ease;
+            transition: transform 0.3s cubic-bezier(0.22, 0.75, 0.25, 1), box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
         }
 
         .red:hover,
@@ -661,10 +620,7 @@
             transform: scale(1.22) translateY(-3px);
             background: rgba(255, 255, 255, 0.14);
             border-color: rgba(255, 255, 255, 0.7);
-            box-shadow:
-                0 0 8px rgba(255, 255, 255, 0.55),
-                0 0 22px rgba(255, 255, 255, 0.30),
-                0 0 46px rgba(255, 212, 0, 0.20);
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.55), 0 0 22px rgba(255, 255, 255, 0.30), 0 0 46px rgba(255, 212, 0, 0.20);
             outline: none;
         }
 
@@ -687,7 +643,6 @@
             from { background-position: 0 0; }
             to   { background-position: -28px 0; }
         }
-
 
         /* =========================================
            RESPONSIVE
@@ -716,10 +671,6 @@
             .card-body { padding: 14px; }
         }
 
-
-        /* =========================================
-           ACCESIBILIDAD: reducir movimiento
-        ========================================= */
         @media (prefers-reduced-motion: reduce) {
             .nfs-bar::before,
             .hero::before,
@@ -730,10 +681,8 @@
 
 <body>
 
-    <!-- Barra NFS superior (acento gamer sutil) -->
     <div class="nfs-bar" aria-hidden="true"></div>
 
-    <!-- ENCABEZADO -->
     <header class="hero">
         <span class="hero-tag">· Portal Digital en GitHub ·</span>
         <h1>Grupo <span>Sosa·Soft·Cuba</span></h1>
@@ -744,8 +693,6 @@
         </p>
     </header>
 
-
-    <!-- GALERÍA / CARRUSEL -->
     <main>
         <section class="galeria-section" id="galeria">
 
@@ -760,22 +707,15 @@
                     <i class="fas fa-chevron-left"></i>
                 </button>
 
-                <!-- Viewport: recorta la tira. La tira se mueve con transform. -->
                 <div class="viewport" id="viewport">
                     <div class="strip" id="strip">
-                        <!-- IMPORTANTE: el contenido del SET debe duplicarse
-                             exactamente (SET A + SET B) para el bucle infinito.
-                             El JS lo referencia por clase .card. -->
-
-                        <!-- ============ SET A ============ -->
+                        <!-- SET A -->
                         <article class="card">
                             <div class="card-header"><h3 class="card-title">Revista Macarenco</h3></div>
                             <div class="card-img-container">
                                 <span class="card-badge">01 / 06</span>
-                                <!-- IMAGEN TEMPORAL SVG: sustituye por la real (mismo nombre o actualiza el src) -->
                                 <img src="https://sosasoftcuba.github.io/revista_macarencos/imagen/banner-macarencos.png" onerror="this.onerror=null;this.src='imagen/card-fallback.svg'"
-                                     alt="Revista Macarenco"
-                                     class="card-image" draggable="false" loading="lazy">
+                                     alt="Revista Macarenco" class="card-image" draggable="false" loading="lazy">
                             </div>
                             <div class="card-body">
                                 <p class="card-description">
@@ -795,8 +735,7 @@
                             <div class="card-img-container">
                                 <span class="card-badge">02 / 06</span>
                                 <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&h=450&q=80" onerror="this.onerror=null;this.src='imagen/card-fallback.svg'"
-                                     alt="Juegos didácticos"
-                                     class="card-image" draggable="false" loading="lazy">
+                                     alt="Juegos didácticos" class="card-image" draggable="false" loading="lazy">
                             </div>
                             <div class="card-body">
                                 <p class="card-description">
@@ -815,8 +754,7 @@
                             <div class="card-img-container">
                                 <span class="card-badge">03 / 06</span>
                                 <img src="https://sosasoftcuba.github.io/revista_macarencos/imagen/consultor.png" onerror="this.onerror=null;this.src='imagen/card-fallback.svg'"
-                                     alt="Consultora de tesis"
-                                     class="card-image" draggable="false" loading="lazy">
+                                     alt="Consultora de tesis" class="card-image" draggable="false" loading="lazy">
                             </div>
                             <div class="card-body">
                                 <p class="card-description">
@@ -836,8 +774,7 @@
                             <div class="card-img-container">
                                 <span class="card-badge">04 / 06</span>
                                 <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&h=450&q=80" onerror="this.onerror=null;this.src='imagen/card-fallback.svg'"
-                                     alt="Portal SosaSoftCuba"
-                                     class="card-image" draggable="false" loading="lazy">
+                                     alt="Portal SosaSoftCuba" class="card-image" draggable="false" loading="lazy">
                             </div>
                             <div class="card-body">
                                 <p class="card-description">
@@ -856,8 +793,7 @@
                             <div class="card-img-container">
                                 <span class="card-badge">05 / 06</span>
                                 <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&h=450&q=80" onerror="this.onerror=null;this.src='imagen/card-fallback.svg'"
-                                     alt="Cuba Plaza"
-                                     class="card-image" draggable="false" loading="lazy">
+                                     alt="Cuba Plaza" class="card-image" draggable="false" loading="lazy">
                             </div>
                             <div class="card-body">
                                 <p class="card-description">
@@ -876,8 +812,7 @@
                             <div class="card-img-container">
                                 <span class="card-badge">06 / 06</span>
                                 <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&h=450&q=80" onerror="this.onerror=null;this.src='imagen/card-fallback.svg'"
-                                     alt="Coffee Rock"
-                                     class="card-image" draggable="false" loading="lazy">
+                                     alt="Coffee Rock" class="card-image" draggable="false" loading="lazy">
                             </div>
                             <div class="card-body">
                                 <p class="card-description">
@@ -891,7 +826,7 @@
                             </div>
                         </article>
 
-                        <!-- ============ SET B (duplicado exacto para el bucle) ============ -->
+                        <!-- SET B (duplicado exacto para el bucle) -->
                         <article class="card" aria-hidden="true" data-dup="1">
                             <div class="card-header"><h3 class="card-title">Revista Macarenco</h3></div>
                             <div class="card-img-container">
@@ -1007,7 +942,6 @@
                                    class="btn-visitar">Visitar Coffee Rock :D</a>
                             </div>
                         </article>
-                        <!-- ============ FIN SET B ============ -->
                     </div>
                 </div>
 
@@ -1018,7 +952,6 @@
                 <ul class="carousel-dots" id="dots" aria-hidden="true"></ul>
 
             </div>
-
 
             <!-- LLAMADO A PATROCINADORES -->
             <div class="apoyo">
@@ -1039,12 +972,10 @@
         </section>
     </main>
 
-
     <!-- PIE DE PÁGINA -->
     <footer>
         <p class="redes-titulo">Síguenos en ...</p>
         <nav class="redes" aria-label="Redes sociales">
-            <!-- SUSTITUYE estos enlaces por las cuentas reales del grupo -->
             <a class="red" href="https://www.facebook.com/sosasoftcuba.cu"
                target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                 <i class="fab fa-facebook-f" aria-hidden="true"></i>
@@ -1073,16 +1004,10 @@
         </p>
     </footer>
 
-
     <script>
         /* =============================================================
-           CARRUSEL "CABALLITOS DE PARQUE" — basado en transform: translate3d
-           -------------------------------------------------------------
-           ACTUALIZACIÓN DE COMPATIBILIDAD:
-           - Drag Threshold: diferencia clic de arrastre.
-           - Respeta prefers-reduced-motion: si es true, reduce la velocidad
-             al 30% en lugar de detener el carrusel.
-           ============================================================= */
+           CARRUSEL "CABALLITOS DE PARQUE"
+        ============================================================= */
         document.addEventListener('DOMContentLoaded', function () {
 
             const viewport = document.getElementById('viewport');
@@ -1092,56 +1017,44 @@
             const dotsWrap = document.getElementById('dots');
             if (!viewport || !strip) return;
 
-            // Tarjetas: SET A + SET B (duplicado). setCount = nº de proyectos únicos.
             const cards     = Array.from(strip.querySelectorAll('.card'));
             const setCount  = cards.length / 2;
             if (!setCount) return;
 
-            const reduceMotion =
-                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
             const cssSpeed = parseFloat(
-                getComputedStyle(document.documentElement)
-                    .getPropertyValue('--marquee-speed')
+                getComputedStyle(document.documentElement).getPropertyValue('--marquee-speed')
             );
-            const SPEED = isNaN(cssSpeed) ? 30 : cssSpeed; // px/seg
+            const SPEED = isNaN(cssSpeed) ? 30 : cssSpeed;
             
-            // NUEVO: Velocidad efectiva. Si reduceMotion, se reduce al 30%.
             const EFFECTIVE_SPEED = SPEED;
 
-            // Estado del movimiento
             let offset    = 0;
             let cardWidth = 0;
             let setWidth  = 0;
 
-            // Flags que pausan el auto-avance.
             let dragging  = false;
             let tweening  = false;
 
-            // Bucle principal y tween
             let rafId     = null;
             let lastTime  = null;
             let tweenRaf  = null;
             let tweenSafety = null;
 
-            // Arrastre (Pointer Events: ratón + táctil unificados)
             let pointerId   = null;
             let startX      = 0;
             let startY      = 0;
             let startOffset = 0;
             
-            // NUEVO: Umbral para diferenciar clic de arrastre
             let isRealDrag  = false; 
-            const DRAG_THRESHOLD = 8; // píxeles
+            const DRAG_THRESHOLD = 8;
 
-
-            /* ---------- Medición ---------- */
             function measure() {
                 const card = cards[0];
                 if (!card) return;
                 const styles = getComputedStyle(strip);
-                const gap = parseFloat(styles.gap) ||
-                            parseFloat(styles.columnGap) || 0;
+                const gap = parseFloat(styles.gap) || parseFloat(styles.columnGap) || 0;
                 cardWidth = card.offsetWidth + gap;
                 setWidth  = cardWidth * setCount;
                 if (!setWidth) return;
@@ -1150,7 +1063,6 @@
                 updateActiveDot();
             }
 
-            /* ---------- Utilidades matemáticas ---------- */
             function normalizeTo(o) {
                 if (!setWidth) return 0;
                 return ((o % setWidth) + setWidth) % setWidth;
@@ -1158,18 +1070,14 @@
             function normalize() { offset = normalizeTo(offset); }
 
             function applyTransform() {
-                strip.style.transform =
-                    'translate3d(' + (-offset).toFixed(2) + 'px,0,0)';
+                strip.style.transform = 'translate3d(' + (-offset).toFixed(2) + 'px,0,0)';
             }
 
-
-            /* ---------- Bucle principal (auto-avance continuo) ---------- */
             function tick(now) {
                 if (lastTime === null) lastTime = now;
                 const dt = (now - lastTime) / 1000;
                 lastTime = now;
 
-                // NUNCA se detiene por reduceMotion. Solo por drag o tween.
                 if (!dragging && !tweening) {
                     offset += EFFECTIVE_SPEED * dt;
                     normalize();
@@ -1186,8 +1094,6 @@
                 rafId = requestAnimationFrame(tick);
             }
 
-
-            /* ---------- Tween manual (botones / puntos / teclado) ---------- */
             function easeOutCubic(p) { return 1 - Math.pow(1 - p, 3); }
 
             function cancelTween() {
@@ -1235,14 +1141,17 @@
                 tweenTo((currentCard + dir) * cardWidth, 450);
             }
 
-
-            /* ---------- Arrastre (Pointer Events) ---------- */
             function onDown(e) {
+                // SOLUCIÓN: No iniciar arrastre si el clic fue en un botón o enlace
+                if (e.target.closest('a') || e.target.closest('button')) {
+                    return; 
+                }
+
                 cancelTween();
                 tweening = false;
 
                 dragging = true;
-                isRealDrag = false; // Reseteamos el flag de arrastre real
+                isRealDrag = false; 
                 
                 pointerId = e.pointerId;
                 try { viewport.setPointerCapture(e.pointerId); } catch (_) {}
@@ -1265,20 +1174,17 @@
             function onMove(e) {
                 if (!dragging) return;
 
-                // Calculamos la distancia recorrida
                 const deltaX = Math.abs(e.clientX - startX);
                 const deltaY = Math.abs(e.clientY - startY);
 
-                // Si aún no se ha superado el umbral, no hacemos nada
                 if (!isRealDrag) {
                     if (deltaX > DRAG_THRESHOLD || deltaY > DRAG_THRESHOLD) {
                         isRealDrag = true;
                     } else {
-                        return; // Es un micro-movimiento, no movemos el carrusel
+                        return; 
                     }
                 }
 
-                // Si llegamos aquí, es un arrastre real
                 const delta = e.clientX - startX;
                 offset = normalizeTo(startOffset - delta);
                 applyTransform();
@@ -1291,12 +1197,10 @@
                 viewport.classList.remove('is-dragging');
                 try { viewport.releasePointerCapture(e.pointerId); } catch (_) {}
 
-                // Si NO fue un arrastre real (fue un clic), no hacemos nada más.
                 if (!isRealDrag) {
                     return; 
                 }
 
-                // Si fue un arrastre real, reseteamos el flag.
                 isRealDrag = false;
             }
 
@@ -1305,13 +1209,9 @@
             window.addEventListener('pointerup',     onUp);
             window.addEventListener('pointercancel', onUp);
 
-
-            /* ---------- Botones ---------- */
             btnNext && btnNext.addEventListener('click', function () { tweenBy(1);  });
             btnPrev && btnPrev.addEventListener('click', function () { tweenBy(-1); });
 
-
-            /* ---------- Puntos (dots) ---------- */
             function buildDots() {
                 if (!dotsWrap) return;
                 dotsWrap.innerHTML = '';
@@ -1353,24 +1253,18 @@
                 }
             }
 
-
-            /* ---------- Teclado ---------- */
             viewport.setAttribute('tabindex', '0');
             viewport.addEventListener('keydown', function (e) {
                 if (e.key === 'ArrowRight')      { tweenBy(1);  e.preventDefault(); }
                 else if (e.key === 'ArrowLeft')  { tweenBy(-1); e.preventDefault(); }
             });
 
-
-            /* ---------- Resize (con debounce) ---------- */
             let resizeTimer = null;
             window.addEventListener('resize', function () {
                 clearTimeout(resizeTimer);
                 resizeTimer = setTimeout(measure, 150);
             });
 
-
-            /* ---------- Arranque ---------- */
             buildDots();
             measure();
             if (document.fonts && document.fonts.ready) {
