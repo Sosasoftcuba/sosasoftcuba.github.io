@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="SosaSoftCuba">
+  <rect width="800" height="450" fill="#0c0c10"/>
+  <rect x="10" y="10" width="780" height="430" rx="14" fill="none" stroke="#FFD400" stroke-width="3" stroke-dasharray="16 12"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="400" y="230" font-size="150" font-weight="700" fill="#FFD400">S</text>
+    <text x="400" y="305" font-size="36" font-weight="700" fill="#FFD400">SosaSoftCuba</text>
+    <text x="400" y="352" font-size="22" fill="#8a8a93">Imagen no disponible</text>
+  </g>
+</svg>

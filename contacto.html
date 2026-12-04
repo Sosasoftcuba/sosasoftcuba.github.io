@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto · SosaSoftCuba · Portal Digital</title>
+
+    <!-- DESCRIPCIÓN PARA NAVEGADORES Y BUSCADORES -->
+    <meta name="description" content="Contacto del Grupo Sosa·Soft·Cuba: envía tu mensaje, tu propuesta de artículo o proyecto, o tu colaboración institucional directamente a la redacción. Proyecto educativo sin fines de lucro.">
+    <meta name="author" content="Grupo Sosa·Soft·Cuba">
+    <meta name="theme-color" content="#FFD400">
+
+    <!-- METAETIQUETAS PARA VISTA PREVIA (Open Graph) -->
+    <meta property="og:title" content="Contacto · SosaSoftCuba · Portal Digital">
+    <meta property="og:description" content="Envía tu mensaje, propuesta o colaboración a la redacción del Grupo Sosa·Soft·Cuba. Proyecto sin fines de lucro.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sosasoftcuba.github.io/contacto.html">
+    <meta property="og:site_name" content="SosaSoftCuba">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:image" content="https://sosasoftcuba.github.io/imagen/previa-sosasoftcuba-portal.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="https://sosasoftcuba.github.io/imagen/logo_sosasoftcuba.png">
+
+    <!-- DOCUMENTO PARA ASISTENTES DE IA / AGENTES LLM (estándar llms.txt) -->
+    <link rel="llms" type="text/markdown" href="https://sosasoftcuba.github.io/llms.txt">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome (iconos del formulario y de las redes sociales) -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* =========================================
+           VARIABLES Y CONFIGURACIÓN GENERAL
+           (misma plantilla del portal SosaSoftCuba)
+        ========================================= */
+
+        :root {
+            --negro-fondo: #07070a;
+            --negro-tarjeta: #121217;
+            --negro-tarjeta-alt: #16161c;
+            --amarillo: #FFD400;
+            --amarillo-soft: rgba(255, 212, 0, 0.55);
+            --rojo: #E53935;
+            --blanco: #f5f5f7;
+            --gris-texto: #9a9aa3;
+            --borde: #26262e;
+            color-scheme: dark;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--negro-fondo);
+            background-image:
+                radial-gradient(circle at 12% 0%, rgba(255, 212, 0, 0.06), transparent 45%),
+                radial-gradient(circle at 88% 12%, rgba(229, 57, 53, 0.07), transparent 45%),
+                linear-gradient(rgba(255, 212, 0, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 212, 0, 0.035) 1px, transparent 1px);
+            background-size: auto, auto, 32px 32px, 32px 32px;
+            color: var(--blanco);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        ::selection { background: var(--amarillo); color: var(--negro-fondo); }
+
+
+        /* =========================================
+           BARRA NFS SUPERIOR (acento gamer sutil)
+        ========================================= */
+
+        .nfs-bar {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--negro-fondo);
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .nfs-bar::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><g transform='rotate(25 22 22)'><rect x='-20' y='-20' width='14' height='84' fill='%23FFD400'/></g></svg>");
+            background-repeat: repeat;
+            background-size: 44px 44px;
+            background-position: 0 0;
+            animation: nfs-flow 2.8s linear infinite;
+            will-change: background-position;
+        }
+
+        @keyframes nfs-flow {
+            from { background-position: 0 0; }
+            to   { background-position: -44px 0; }
+        }
+
+
+        /* =========================================
+           HERO / ENCABEZADO
+        ========================================= */
+
+        .hero {
+            position: relative;
+            padding: 70px 20px 50px;
+            text-align: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--borde);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            left: 0; right: 0; bottom: 0;
+            height: 6px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 38 38'><g transform='rotate(25 19 19)'><rect x='-18' y='-18' width='12' height='74' fill='%23FFD400'/></g></svg>");
+            background-repeat: repeat;
+            background-size: 38px 38px;
+            background-position: 0 0;
+            opacity: 0.85;
+            animation: nfs-flow-hero 2.6s linear infinite;
+            will-change: background-position;
+        }
+
+        @keyframes nfs-flow-hero {
+            from { background-position: 0 0; }
+            to   { background-position: -38px 0; }
+        }
+
+        .hero-tag {
+            display: inline-block;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--amarillo);
+            padding: 6px 16px;
+            border: 1px solid rgba(255, 212, 0, 0.4);
+            border-radius: 30px;
+            margin-bottom: 22px;
+            background: rgba(255, 212, 0, 0.05);
+        }
+
+        .hero h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+            text-shadow: 0 0 24px rgba(255, 212, 0, 0.18);
+        }
+
+        .hero h1 span { color: var(--amarillo); }
+
+        .hero p {
+            font-size: clamp(0.95rem, 1.6vw, 1.12rem);
+            max-width: 760px;
+            margin: 0 auto;
+            color: var(--gris-texto);
+            font-weight: 300;
+        }
+
+        .hero p strong { color: var(--blanco); font-weight: 500; }
+
+        .btn-volver {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 24px;
+            padding: 10px 22px;
+            border: 1px solid var(--amarillo);
+            border-radius: 6px;
+            color: var(--amarillo);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-volver:hover,
+        .btn-volver:focus-visible {
+            background: var(--amarillo);
+            color: var(--negro-fondo);
+            box-shadow: 0 0 18px rgba(255, 212, 0, 0.45);
+            outline: none;
+        }
+
+
+        /* =========================================
+           SECCIÓN DE CONTACTO
+        ========================================= */
+
+        .contacto-section {
+            position: relative;
+            padding: 60px 20px 70px;
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 38px;
+        }
+
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+            color: var(--blanco);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .section-title em { color: var(--amarillo); font-style: normal; }
+
+        .section-sub {
+            color: var(--gris-texto);
+            font-size: 0.96rem;
+            font-weight: 300;
+        }
+
+
+        /* =========================================
+           TARJETA DE CONTACTO (borde negro + acento dorado)
+        ========================================= */
+
+        .contacto-card {
+            position: relative;
+            max-width: 760px;
+            margin: 0 auto;
+            background: var(--negro-tarjeta);
+            border: 2px solid #000;
+            border-radius: 14px;
+            padding: 30px;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+        }
+
+        .contacto-card::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 3px;
+            background: var(--amarillo);
+            border-radius: 14px 0 0 14px;
+        }
+
+        .contacto-card h2 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 1.35rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .contacto-aviso {
+            background: rgba(255, 212, 0, 0.05);
+            border: 1px solid rgba(255, 212, 0, 0.3);
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-size: 0.9rem;
+            color: #e8dfc8;
+            margin-bottom: 22px;
+        }
+
+        .contacto-aviso .fas { color: var(--amarillo); margin-right: 4px; }
+        .contacto-aviso strong { color: var(--amarillo); font-weight: 600; }
+        .contacto-aviso p + p { margin-top: 8px; }
+
+        .form-group { margin-bottom: 18px; }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: var(--blanco);
+        }
+
+        .req { color: var(--amarillo); }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px 14px;
+            background: #0c0c10;
+            border: 2px solid var(--borde);
+            border-radius: 8px;
+            color: var(--blanco);
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--amarillo);
+            box-shadow:
+                0 0 0 1px rgba(255, 212, 0, 0.35),
+                0 0 14px rgba(255, 212, 0, 0.22);
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 5px;
+            color: var(--gris-texto);
+            font-size: 0.82rem;
+        }
+
+        .btn-primario {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--amarillo);
+            color: var(--negro-fondo);
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            border: none;
+            border-radius: 6px;
+            padding: 13px 28px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primario:hover,
+        .btn-primario:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 0 18px rgba(255, 212, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.6);
+            outline: none;
+        }
+
+        .btn-primario:active { transform: scale(0.97); }
+
+        .nota-envio {
+            display: none;
+            background: rgba(76, 175, 80, 0.08);
+            border: 1px solid rgba(76, 175, 80, 0.5);
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-size: 0.9rem;
+            color: #a5d6a7;
+            margin-top: 18px;
+        }
+
+        .nota-envio strong { color: #c8e6c9; }
+        .nota-envio a { color: var(--amarillo); text-decoration: none; }
+        .nota-envio a:hover { text-shadow: 0 0 10px rgba(255, 212, 0, 0.6); }
+
+        .contacto-datos {
+            border-top: 1px solid var(--borde);
+            margin-top: 26px;
+            padding-top: 18px;
+            font-size: 0.9rem;
+            color: var(--gris-texto);
+        }
+
+        .contacto-datos p { margin-bottom: 8px; }
+
+        .contacto-datos .fas {
+            color: var(--amarillo);
+            width: 18px;
+            text-align: center;
+            margin-right: 8px;
+        }
+
+        .contacto-datos a {
+            color: var(--amarillo);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contacto-datos a:hover {
+            color: var(--blanco);
+            text-shadow: 0 0 10px rgba(255, 212, 0, 0.55);
+        }
+
+
+        /* =========================================
+           FOOTER (idéntico al portal)
+        ========================================= */
+
+        footer {
+            margin-top: 60px;
+            padding: 30px 20px 36px;
+            text-align: center;
+            border-top: 1px solid var(--borde);
+            color: var(--gris-texto);
+            font-size: 0.88rem;
+            background: #050508;
+        }
+
+        footer strong { color: var(--amarillo); }
+
+        .redes-titulo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gris-texto);
+            margin-bottom: 12px;
+        }
+
+        .redes {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .red {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.18rem;
+            color: var(--blanco);
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            text-decoration: none;
+            transition: transform 0.3s cubic-bezier(0.22, 0.75, 0.25, 1),
+                        box-shadow 0.3s ease, background 0.3s ease,
+                        border-color 0.3s ease;
+        }
+
+        .red:hover,
+        .red:focus-visible {
+            transform: scale(1.22) translateY(-3px);
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.7);
+            box-shadow:
+                0 0 8px rgba(255, 255, 255, 0.55),
+                0 0 22px rgba(255, 255, 255, 0.30),
+                0 0 46px rgba(255, 212, 0, 0.20);
+            outline: none;
+        }
+
+        .red:active { transform: scale(0.94); }
+
+        footer .nfs-mini {
+            margin: 14px auto 0;
+            height: 3px;
+            max-width: 260px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><g transform='rotate(25 14 14)'><rect x='-14' y='-14' width='8' height='56' fill='%23FFD400'/></g></svg>");
+            background-repeat: repeat;
+            background-size: 28px 28px;
+            background-position: 0 0;
+            opacity: 0.5;
+            animation: nfs-flow-mini 2.4s linear infinite;
+            will-change: background-position;
+        }
+
+        @keyframes nfs-flow-mini {
+            from { background-position: 0 0; }
+            to   { background-position: -28px 0; }
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 768px) {
+            .hero { padding: 55px 18px 40px; }
+            .hero-tag { font-size: 0.68rem; letter-spacing: 3px; padding: 5px 12px; }
+            .contacto-section { padding: 45px 16px 50px; }
+            .contacto-card { padding: 22px 18px; }
+            .contacto-card h2 { font-size: 1.15rem; }
+            .btn-primario { width: 100%; justify-content: center; }
+        }
+
+
+        /* =========================================
+           ACCESIBILIDAD: reducir movimiento
+        ========================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+            .nfs-bar::before,
+            .hero::before,
+            footer .nfs-mini { animation: none; }
+            .btn-primario, .red, .btn-volver { transition: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra NFS superior (acento gamer sutil) -->
+    <div class="nfs-bar" aria-hidden="true"></div>
+
+    <!-- ENCABEZADO -->
+    <header class="hero">
+        <span class="hero-tag">· Portal Digital en GitHub ·</span>
+        <h1>Contacto <span>·</span> Redacción</h1>
+        <p>
+            <strong>¿Necesitas un servicio, Tienes una propuesta, una colaboración o una sugerencia?</strong>
+            Escríbele a la dirección del Grupo Sosa·Soft·Cuba desde este formulario.
+            El mensaje se envía directamente al correo del proyecto.
+        </p>
+        <a href="index.html" class="btn-volver">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i> Volver al Portal
+        </a>
+    </header>
+
+
+    <!-- FORMULARIO DE CONTACTO -->
+    <main>
+        <section class="contacto-section">
+
+            <div class="section-head">
+                <h2 class="section-title">Envíanos tu <em>mensaje</em></h2>
+                <p class="section-sub">
+                    Propuestas de artículos y proyectos, colaboraciones institucionales,
+                    sugerencias y comentarios son siempre bienvenidos.
+                </p>
+            </div>
+
+            <!-- ÚNICA TARJETA DE CONTACTO: el envío va directo a
+                 sosasoftcuba@gmail.com a través del programa de correo
+                 del visitante (funciona sin servidor de mensajes). -->
+            <div class="contacto-card">
+                <h2>Enviar mensaje o artículo</h2>
+
+                <div class="contacto-aviso">
+                    <p>
+                        <i class="fas fa-envelope-open-text" aria-hidden="true"></i>
+                        <strong>El servidor de envío de mensajes de la web no está disponible en estos momentos.</strong>
+                        Por eso, al pulsar el botón se abrirá tu programa de correo
+                        (Thunderbird, Outlook, Gmail de escritorio…) con el mensaje ya
+                        preparado y dirigido a la redacción.
+                    </p>
+                    <p>
+                        <strong>Para solicitar un servicio:</strong> completa los datos, pulsa el
+                        botón y <strong>escribe la necesidad en cuestion o adjunta el archivo (Word o PDF)</strong> en el correo que
+                        se abrirá antes de enviarlo.
+                    </p>
+                </div>
+
+                <form id="contact-form" onsubmit="return enviarCorreo(this)">
+                    <div class="form-group">
+                        <label for="c-nombre">Nombre completo <span class="req">*</span></label>
+                        <input type="text" id="c-nombre" name="nombre" required
+                               autocomplete="name" placeholder="Tu nombre y apellidos">
+                    </div>
+                    <div class="form-group">
+                        <label for="c-correo">Correo electrónico <span class="req">*</span></label>
+                        <input type="email" id="c-correo" name="correo" required
+                               autocomplete="email" placeholder="tucorreo@ejemplo.com">
+                        <small>No lo compartiremos con terceros.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="c-asunto">Asunto <span class="req">*</span></label>
+                        <select id="c-asunto" name="asunto" required>
+                            <option value="">Selecciona…</option>
+							<option>Solicitar un servicio</option>
+                            <option>Proponer un artículo o proyecto</option>
+                            <option>Colaboración institucional</option>
+                            <option>Sugerencia o comentario</option>
+                            <option>Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="c-mensaje">Mensaje <span class="req">*</span></label>
+                        <textarea id="c-mensaje" name="mensaje" required
+                                  placeholder="Si envías un artículo o proyecto, incluye aquí un breve resumen. El archivo Word o PDF se adjunta en el correo que se abrirá."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primario">
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                        Enviar mensaje al correo
+                    </button>
+
+                    <div class="nota-envio" id="nota-envio" role="status">
+                        Se abrió tu programa de correo con el mensaje listo para
+                        <strong>sosasoftcuba@gmail.com</strong>. Recuerda adjuntar el archivo
+                        de tu artículo si corresponde. Si no se abrió, escribe directamente a
+                        <a href="mailto:sosasoftcuba@gmail.com">sosasoftcuba@gmail.com</a>.
+                    </div>
+                </form>
+
+                <div class="contacto-datos">
+                    <p><i class="fas fa-envelope" aria-hidden="true"></i> Redacción: <a href="mailto:sosasoftcuba@gmail.com">sosasoftcuba@gmail.com</a></p>
+                    <p><i class="fas fa-phone-alt" aria-hidden="true"></i> Teléfono: +53 XX XX XX</p>
+                    <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Santiago de Cuba, Cuba</p>
+                    <p><i class="fas fa-clock" aria-hidden="true"></i> Horario: lunes a viernes, 8:30 – 16:30</p>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <!-- REDES SOCIALES -->
+        <p class="redes-titulo">Síguenos en...</p>
+        <nav class="redes" aria-label="Redes sociales">
+            <!-- SUSTITUYE estos enlaces por las cuentas reales del grupo -->
+            <a class="red" href="https://www.facebook.com/sosasoftcuba"
+               target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <i class="fab fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a class="red" href="https://www.instagram.com/sosasoftcuba"
+               target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <i class="fab fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a class="red" href="https://www.youtube.com/@sosasoftcuba"
+               target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                <i class="fab fa-youtube" aria-hidden="true"></i>
+            </a>
+            <a class="red" href="https://wa.me/5350000000"
+               target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            </a>
+        </nav>
+        <p><strong>sosasoftcuba@gmail.com</strong></p>
+        <p>&copy; 2026  · Todos los derechos reservados.</p>
+        <div class="nfs-mini" aria-hidden="true"></div>
+    </footer>
+
+
+    <!-- ENVÍO DIRECTO: prepara el mensaje y lo entrega al programa de correo -->
+    <script>
+    function enviarCorreo(f) {
+        var nombre = f.nombre.value.trim();
+        var correo = f.correo.value.trim();
+        var asunto = f.asunto.value;
+        var mensaje = f.mensaje.value.trim();
+        if (!nombre) { alert('Escribe tu nombre.'); f.nombre.focus(); return false; }
+        var re = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+        if (!re.test(correo)) { alert('Correo no válido.'); f.correo.focus(); return false; }
+        if (!asunto) { alert('Selecciona un asunto.'); f.asunto.focus(); return false; }
+        if (mensaje.length < 10) { alert('Escribe un mensaje más amplio.'); f.mensaje.focus(); return false; }
+        var cuerpo = 'Nombre: ' + nombre + '\nCorreo: ' + correo + '\n\n' + mensaje + '\n\n— Enviado desde el formulario de contacto del Portal SosaSoftCuba';
+        var url = 'mailto:sosasoftcuba@gmail.com'
+                + '?subject=' + encodeURIComponent('Portal SosaSoftCuba: ' + asunto)
+                + '&body=' + encodeURIComponent(cuerpo);
+        window.location.href = url;
+        document.getElementById('nota-envio').style.display = 'block';
+        return false;
+    }
+    </script>
+
+</body>
+</html>
